@@ -18,10 +18,12 @@
 >     # sudo mkfs -t f2fs -l rootfs ${DEV}2 (might need -f)
 >     # sudo mount ${DEV}2 ${MNT}
 >     # sudo tar -C ${MNT} -x --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
->     # udo mount ${DEV}1 ${MNT}/boot
+>     # sudo mount ${DEV}1 ${MNT}/boot
 >     # sudo sed -i -re '/PARTUUID=[a-f0-9-]+ \/ / s/ext4/f2fs/' ${MNT}/etc/fstab
 >     # sudo sed -i -re 's/ext4/f2fs/' ${MNT}/boot/cmdline.txt
+>     # sudo umount ${MNT}/boot
 * Boot-settings
+>     # sudo mount ${DEV}1 ${MNT}/boot
 >     # sudo sed -i -re 's/^gpumem=.*/gpumem=16M/' ${MNT}/boot/config.txt
 >     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
   * use second UART
