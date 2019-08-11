@@ -1,4 +1,5 @@
 ### This guide assumes you are running on some Linux system.
+**You will need some kind of cli access, either through UART or USB-OTG-serial**
 
 * Download current Raspian:
     https://downloads.raspberrypi.org/raspbian_lite_latest
@@ -7,7 +8,7 @@
     
 * `# unzip raspbian_lite_latest.zip`
 * `# dd status=progress if=raspbian_lite_latest.img of=/dev/sdX`
-* Modify boot-config etc
+### Modify boot-config etc
 >     # MNT=/mnt
 >     # DEV=/dev/disk/by-partuuid/17869b7d-0
 >     # sudo mount ${DEV}2 ${MNT}
@@ -40,11 +41,14 @@
 >     # sudo umount ${MNT}/boot
 >     # sudo umount ${MNT}
 >     # sudo rm /tmp/rootfs.tar
+### Rest wwill be done on the running Pi
 * Boot RasPi from sdcard
+### Setup networking
+* Allow for simultaneous STA- and AP-modes (not working)
 >     # cat > /etc/udev/rules.d/70-wifi-ap.rules 
 >     SUBSYSTEM=="ieee80211", ACTION=="add|change", KERNEL=="phy0", \
 >       RUN+="/sbin/iw phy phy0 interface add ap0 type __ap"
-
+* Setup wifi client
 >     # cat > /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
 >     country=DE
 >     ctrl_interface=/run/wpa_supplicant GROUP=netdev
@@ -54,15 +58,23 @@
 >         psk="passphrase"
 >     }
 
->     # systemctl disable dhcpcd
->     # systemctl stop dhcpcd
-
 >     # cat > /etc/systemd/network/wifi_sta.network
 >     [Match]
 >     Name=wlan*
 >     
 >     [Network]
 >     DHCP=yes
+* Configure wifi ap
+>     # cat > /etc/hostapd/ap0.conf
+>     interface=ap0
+>     ssid=EVNotiLAN
+>     driver=nl80211
+>     country_code=DE
+>     wpa=2
+>     auth_algs=1
+>     rsn_pairwise=CCMP
+>     wpa_key_mgmt=WPA-PSK
+>     wpa_passphrase=MY-SECRET-PASSWORD
 
 >     # cat > /etc/systemd/network/wifi_ap.network 
 >     [Match]
@@ -82,7 +94,9 @@
 >     DHCP=yes
 >     IPv4ProxyARP=yes
 >     IPForward=yes
-
+* Configure system services
+>     # systemctl disable dhcpcd
+>     # systemctl stop dhcpcd
 >     # systemctl enable systemd-resolved
 >     # systemctl start systemd-resolved
 >     # systemctl enable systemd-networkd
@@ -93,22 +107,11 @@
 >     # systemctl disable wpa_supplicant.service
 >     # systemctl enable wpa_supplicant@wlan0.service
 >     # systemctl start wpa_supplicant@wlan0.service
-
+* Install packages
 >     # apt update
 >     # apt upgrade
 >     # apt install f2fs-tools libnss-resolve hostapd python3-pip gpsd gpsd-clients git
 >     # apt purge rsyslog
-
->     # cat > /etc/hostapd/ap0.conf
->     interface=ap0
->     ssid=EVNotiLAN
->     driver=nl80211
->     country_code=DE
->     wpa=2
->     auth_algs=1
->     rsn_pairwise=CCMP
->     wpa_key_mgmt=WPA-PSK
->     wpa_passphrase=MY-SECRET-PASSWORD
 
 >     # systemctl disable hostapd
 >     # systemctl enable hostapd@ap0
