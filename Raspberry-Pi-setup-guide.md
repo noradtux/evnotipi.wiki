@@ -1,0 +1,133 @@
+### This guide assumes you are running on some Linux system.
+
+* Download current Raspian:
+    https://downloads.raspberrypi.org/raspbian_lite_latest
+  or
+    https://downloads.raspberrypi.org/raspbian_lite_latest.torrent
+    
+* `# unzip raspbian_lite_latest.zip
+* `# dd status=progress if=raspbian_lite_latest.img of=/dev/sdX`
+* Modify boot-config etc
+>     # MNT=/mnt
+>     # DEV=/dev/disk/by-partuuid/17869b7d-0
+>     # sudo mount ${DEV}2 ${MNT}
+* Optional: Convert rootfs to f2fs
+>     # sudo tar -C ${MNT} -c . -S --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
+>     # sudo umount ${MNT}
+>     # sudo parted /dev/sdX resizepart 2 100%
+>     # sudo mkfs -t f2fs -l rootfs ${DEV}2 (might need -f)
+>     # sudo mount ${DEV}2 ${MNT}
+>     # sudo tar -C ${MNT} -x --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
+>     # udo mount ${DEV}1 ${MNT}/boot
+>     # sudo sed -i -re '/PARTUUID=[a-f0-9-]+ \/ / s/ext4/f2fs/' ${MNT}/etc/fstab
+>     # sudo sed -i -re 's/ext4/f2fs/' ${MNT}/boot/cmdline.txt
+>     # sudo sed -i -re 's/^gpumem=.*/gpumem=16M/' ${MNT}/boot/config.txt
+  * use second UART
+>     # echo "#enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
+  * or use primary UART and disable Bluetooth
+>     # echo "dtoverlay=pi3-disable-bt" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
+  * Optional: Enable OTG serial Console
+>     # echo "dtoverlay=dwc2" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "dwc2" | sudo tee -a ${MNT}/etc/modules
+>     # echo "g_serial" | sudo tee -a ${MNT}/etc/modules
+>     # sudo ln -s /lib/systemd/system/getty@.service ${MNT}/etc/systemd/system/getty.target.wants/getty@ttyGS0.service
+
+### Cleanup
+>     # sudo umount ${MNT}/boot
+>     # sudo umount ${MNT}
+>     # sudo rm /tmp/rootfs.tar
+* Boot RasPi from sdcard
+>     # cat > /etc/udev/rules.d/70-wifi-ap.rules 
+>     SUBSYSTEM=="ieee80211", ACTION=="add|change", KERNEL=="phy0", \
+>       RUN+="/sbin/iw phy phy0 interface add ap0 type __ap"
+
+>     # cat > /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+>     country=DE
+>     ctrl_interface=/run/wpa_supplicant GROUP=netdev
+>     update_config=1
+>     network={
+>         ssid="MYSSID"
+>         psk="passphrase"
+>     }
+
+>     # systemctl disable dhcpcd
+>     # systemctl stop dhcpcd
+
+>     # cat > /etc/systemd/network/wifi_sta.network
+>     [Match]
+>     Name=wlan*
+>     
+>     [Network]
+>     DHCP=yes
+
+>     # cat > /etc/systemd/network/wifi_ap.network 
+>     [Match]
+>     Name=ap*
+>     
+>     [Network]
+>     Address=192.168.8.200/25
+>     DHCPServer=yes
+>     [DHCPServer]
+>     EmitRouter=yes
+
+>     # cat > /etc/systemd/network/eth.network 
+>     [Match]
+>     Name=en*
+>     
+>     [Network]
+>     DHCP=yes
+>     IPv4ProxyARP=yes
+>     IPForward=yes
+
+>     # systemctl enable systemd-resolved
+>     # systemctl start systemd-resolved
+>     # systemctl enable systemd-networkd
+>     # systemctl start systemd-networkd
+>     # systemctl enable systemd-timesyncd
+>     # systemctl start systemd-timesyncd
+>     # systemctl stop wpa_supplicant.service
+>     # systemctl disable wpa_supplicant.service
+>     # systemctl enable wpa_supplicant@wlan0.service
+>     # systemctl start wpa_supplicant@wlan0.service
+
+>     # apt update
+>     # apt upgrade
+>     # apt install f2fs-tools libnss-resolve hostapd python3-pip gpsd gpsd-clients git
+>     # apt purge rsyslog
+
+>     # cat > /etc/hostapd/ap0.conf
+>     interface=ap0
+>     ssid=EVNotiLAN
+>     driver=nl80211
+>     country_code=DE
+>     wpa=2
+>     auth_algs=1
+>     rsn_pairwise=CCMP
+>     wpa_key_mgmt=WPA-PSK
+>     wpa_passphrase=MY-SECRET-PASSWORD
+
+>     # systemctl disable hostapd
+>     # systemctl enable hostapd@ap0
+>     # systemctl start hostapd@ap0
+>     # systemctl enable ssh
+>     # systemctl start ssh
+
+* Bluetooth Serial
+>     # bluetoothctl
+>     [bluetooth]# power on
+>     [bluetooth]# scan on
+----
+>     [bluetooth]# scan off
+>     [bluetooth]# pair <MAC>
+>     # rfcomm bind 0 <MAC>
+* /dev/rfcomm0 should appear
+
+* Install EVNotipi
+>     # git clone https://github.com/EVNotify/EVNotiPi evnotipi
+>     # systemctl link /opt/evnotipi/evnotipi.service
+>     # systemctl link /opt/evnotipi/evnotipi_shutdown.service
+* Automatic start at boot
+>     # systemctl enable evnotipi.service
+>     # systemctl enable evnotipi_shutdown.service
+* edit /opt/evnotipi/config.json
