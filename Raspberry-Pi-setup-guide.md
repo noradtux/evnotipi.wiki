@@ -5,7 +5,7 @@
   or
     https://downloads.raspberrypi.org/raspbian_lite_latest.torrent
     
-* `# unzip raspbian_lite_latest.zip
+* `# unzip raspbian_lite_latest.zip`
 * `# dd status=progress if=raspbian_lite_latest.img of=/dev/sdX`
 * Modify boot-config etc
 >     # MNT=/mnt
