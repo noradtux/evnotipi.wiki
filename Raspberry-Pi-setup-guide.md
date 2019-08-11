@@ -21,12 +21,13 @@
 >     # udo mount ${DEV}1 ${MNT}/boot
 >     # sudo sed -i -re '/PARTUUID=[a-f0-9-]+ \/ / s/ext4/f2fs/' ${MNT}/etc/fstab
 >     # sudo sed -i -re 's/ext4/f2fs/' ${MNT}/boot/cmdline.txt
+* Boot-settings
 >     # sudo sed -i -re 's/^gpumem=.*/gpumem=16M/' ${MNT}/boot/config.txt
+>     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
   * use second UART
->     # echo "#enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
   * or use primary UART and disable Bluetooth
 >     # echo "dtoverlay=pi3-disable-bt" | sudo tee -a ${MNT}/boot/config.txt
->     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
   * Optional: Enable OTG serial Console
 >     # echo "dtoverlay=dwc2" | sudo tee -a ${MNT}/boot/config.txt
 >     # echo "dwc2" | sudo tee -a ${MNT}/etc/modules
