@@ -131,6 +131,7 @@
 
 * Install EVNotipi
 >     # git clone https://github.com/EVNotify/EVNotiPi evnotipi
+>     # pip3 install -r requirements.txt
 >     # systemctl link /opt/evnotipi/evnotipi.service
 >     # systemctl link /opt/evnotipi/evnotipi_shutdown.service
 * Automatic start at boot
