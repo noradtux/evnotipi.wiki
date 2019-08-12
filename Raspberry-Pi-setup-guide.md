@@ -130,7 +130,7 @@
 * /dev/rfcomm0 should appear
 
 * Install EVNotipi
->     # git clone https://github.com/EVNotify/EVNotiPi /opt/evnotipi
+>     # git clone --recurse-submodules https://github.com/EVNotify/EVNotiPi /opt/evnotipi
 >     # cd /opt/evnotipi
 >     # pip3 install -r requirements.txt
 >     # systemctl link /opt/evnotipi/evnotipi.service
