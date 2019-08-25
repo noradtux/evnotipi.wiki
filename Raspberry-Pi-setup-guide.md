@@ -25,7 +25,7 @@
 >     # sudo umount ${MNT}/boot
 * Boot-settings
 >     # sudo mount ${DEV}1 ${MNT}/boot
->     # sudo sed -i -re 's/^gpumem=.*/gpumem=16M/' ${MNT}/boot/config.txt
+>     # sudo sed -i -re 's/^gpu_mem=.*/gpu_mem=16M/' ${MNT}/boot/config.txt
 >     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
   * use second UART
 >     # echo "enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
