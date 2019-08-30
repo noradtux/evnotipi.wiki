@@ -135,7 +135,8 @@
 >     # pip3 install -r requirements.txt
 >     # systemctl link /opt/evnotipi/evnotipi.service
 >     # systemctl link /opt/evnotipi/evnotipi_shutdown.service
+>     # systemctl link /opt/evnotipi/evnotipi_shutdown.timer
 * Automatic start at boot
 >     # systemctl enable evnotipi.service
->     # systemctl enable evnotipi_shutdown.service
+>     # systemctl enable evnotipi_shutdown.timer
 * edit /opt/evnotipi/config.json
