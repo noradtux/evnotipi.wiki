@@ -20,7 +20,7 @@
 >     # sudo mount ${DEV}2 ${MNT}
 >     # sudo tar -C ${MNT} -x --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
 >     # sudo mount ${DEV}1 ${MNT}/boot
->     # sudo sed -i -re '/PARTUUID=[a-f0-9-]+ \/ / s/ext4/f2fs/' ${MNT}/etc/fstab
+>     # sudo sed -i -re '/PARTUUID=[a-f0-9-]+ +\/ +/ s/ext4/f2fs/' ${MNT}/etc/fstab
 >     # sudo sed -i -re 's/ext4/f2fs/' ${MNT}/boot/cmdline.txt
 >     # sudo umount ${MNT}/boot
 * Boot-settings
