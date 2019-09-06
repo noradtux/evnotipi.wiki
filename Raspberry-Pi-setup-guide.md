@@ -10,12 +10,12 @@
 * `# dd status=progress if=raspbian_lite_latest.img of=/dev/sdX`
 ### Modify boot-config etc
 >     # MNT=/mnt
->     # DEV=/dev/disk/by-partuuid/17869b7d-0
+>     # DEV=/dev/sdXX  #<< i.e. check dmesg
 >     # sudo mount ${DEV}2 ${MNT}
 * Optional: Convert rootfs to f2fs
 >     # sudo tar -C ${MNT} -c . -S --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
 >     # sudo umount ${MNT}
->     # sudo parted /dev/sdX resizepart 2 100%
+>     # sudo parted ${DEV} resizepart 2 100%
 >     # sudo mkfs -t f2fs -l rootfs ${DEV}2 (might need -f)
 >     # sudo mount ${DEV}2 ${MNT}
 >     # sudo tar -C ${MNT} -x --numeric-owner --acls --xattrs -f /tmp/rootfs.tar
