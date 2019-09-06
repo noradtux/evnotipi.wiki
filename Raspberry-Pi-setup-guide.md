@@ -67,8 +67,8 @@
 >     [Network]
 >     DHCP=yes
 * Configure wifi ap
->     # cat > /etc/hostapd/ap0.conf
->     interface=ap0
+>     # cat > /etc/hostapd/wlan0.conf
+>     interface=wlan0
 >     ssid=EVNotiLAN
 >     driver=nl80211
 >     country_code=DE
@@ -80,7 +80,7 @@
 
 >     # cat > /etc/systemd/network/wifi_ap.network 
 >     [Match]
->     Name=ap*
+>     Name=wlan*
 >     
 >     [Network]
 >     Address=192.168.8.200/25
