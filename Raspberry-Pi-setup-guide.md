@@ -33,6 +33,8 @@
 >     # echo "enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
   * or use primary UART and disable Bluetooth
 >     # echo "dtoverlay=pi3-disable-bt" | sudo tee -a ${MNT}/boot/config.txt
+  * enable shutdown signaling on pin 26
+>     # echo "dtoverlay=gpio-poweroff:active_low" | sudo tee -a ${MNT}/boot/config.txt
   * Optional: Enable OTG serial Console
 >     # echo "dtoverlay=dwc2" | sudo tee -a ${MNT}/boot/config.txt
 >     # echo "dwc2" | sudo tee -a ${MNT}/etc/modules
