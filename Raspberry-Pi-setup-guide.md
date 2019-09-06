@@ -25,7 +25,7 @@
 >     # sudo umount ${MNT}/boot
 * Boot-settings
 >     # sudo mount ${DEV}1 ${MNT}/boot
->     # sudo sed -i -re 's/^gpu_mem=/#gpu_mem=/' ${MNT}/boot/config.txt
+>     # sudo sed -i -re '/^gpu_mem=/ s/^/#/' ${MNT}/boot/config.txt
 >     # sudo sed -i -re '/^dtparam=audio=/ s/^/#/' ${MNT}/boot/config.txt
 >     # echo "gpu_mem=16M" | sudo tee -a ${MNT}/boot/config.txt
 >     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
