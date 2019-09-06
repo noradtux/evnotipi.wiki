@@ -105,29 +105,21 @@
 >     IPv4ProxyARP=yes
 >     IPForward=yes
 * Configure system services
->     # systemctl disable dhcpcd
->     # systemctl stop dhcpcd
->     # systemctl enable systemd-resolved
->     # systemctl start systemd-resolved
->     # systemctl enable systemd-networkd
->     # systemctl start systemd-networkd
->     # systemctl enable systemd-timesyncd
->     # systemctl start systemd-timesyncd
->     # systemctl stop wpa_supplicant.service
->     # systemctl disable wpa_supplicant.service
->     # systemctl enable wpa_supplicant@wlan0.service
->     # systemctl start wpa_supplicant@wlan0.service
+>     # systemctl disable --now dhcpcd
+>     # systemctl enable --now systemd-resolved
+>     # systemctl enable --now systemd-networkd
+>     # systemctl enable --now systemd-timesyncd
+>     # systemctl disable --now wpa_supplicant.service
+>     # systemctl enable --now wpa_supplicant@wlan0.service
+>     # systemctl enable --now ssh
 * Install packages
 >     # apt update
 >     # apt upgrade
->     # apt install f2fs-tools libnss-resolve hostapd python3-pip gpsd gpsd-clients git
+>     # apt install f2fs-tools libnss-resolve hostapd gpsd gpsd-clients git
 >     # apt purge rsyslog
 
->     # systemctl disable hostapd
->     # systemctl enable hostapd@ap0
->     # systemctl start hostapd@ap0
->     # systemctl enable ssh
->     # systemctl start ssh
+>     # systemctl disable --now hostapd
+>     # systemctl enable --now hostapd@ap0
 
 * Bluetooth Serial
 >     # bluetoothctl
@@ -142,6 +134,7 @@
 * Install EVNotipi
 >     # git clone --recurse-submodules https://github.com/EVNotify/EVNotiPi /opt/evnotipi
 >     # cd /opt/evnotipi
+>     # apt install python3-{pip,pexpect,serial,requests,sdnotify,influxdb,iso8601,can}
 >     # pip3 install -r requirements.txt
 >     # systemctl link /opt/evnotipi/evnotipi.service
 >     # systemctl link /opt/evnotipi/evnotipi_shutdown.service
