@@ -27,7 +27,7 @@
 >     # sudo mount ${DEV}1 ${MNT}/boot
 >     # sudo sed -i -re '/^gpu_mem=/ s/^/#/' ${MNT}/boot/config.txt
 >     # sudo sed -i -re '/^dtparam=audio=/ s/^/#/' ${MNT}/boot/config.txt
->     # echo "gpu_mem=16M" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "gpu_mem=16" | sudo tee -a ${MNT}/boot/config.txt
 >     # echo "max_usb_current=1" | sudo tee -a ${MNT}/boot/config.txt
   * use second UART
 >     # echo "enable_uart=1" | sudo tee -a ${MNT}/boot/config.txt
