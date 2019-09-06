@@ -134,7 +134,7 @@
 * Install EVNotipi
 >     # git clone --recurse-submodules https://github.com/EVNotify/EVNotiPi /opt/evnotipi
 >     # cd /opt/evnotipi
->     # apt install python3-{pip,rpi.gpio,pexpect,serial,requests,sdnotify,influxdb,iso8601,can}
+>     # apt install python3-{pip,rpi.gpio,pexpect,serial,requests,sdnotify,can,pyroute2,influxdb,iso8601}
 >     # pip3 install -r requirements.txt
 >     # systemctl link /opt/evnotipi/evnotipi.service
 >     # systemctl link /opt/evnotipi/evnotipi_shutdown.service
