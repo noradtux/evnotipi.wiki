@@ -35,6 +35,12 @@
 >     # echo "dtoverlay=pi3-disable-bt" | sudo tee -a ${MNT}/boot/config.txt
   * enable shutdown signaling on pin 26
 >     # echo "dtoverlay=gpio-poweroff:active_low" | sudo tee -a ${MNT}/boot/config.txt
+  * enable i2c
+>     # echo "dtparam=i2c_arm=on" | sudo tee -a ${MNT}/boot/config.txt
+  * enable spi for MCP2515
+>     # echo "dtparam=spi=on" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "dtoverlay=mcp2515-can0,oscillator=16000000,interrupt=25" | sudo tee -a ${MNT}/boot/config.txt
+>     # echo "dtoverlay=spi-bcm2835-overlay" | sudo tee -a ${MNT}/boot/config.txt
   * Optional: Enable OTG serial Console
 >     # echo "dtoverlay=dwc2" | sudo tee -a ${MNT}/boot/config.txt
 >     # echo "dwc2" | sudo tee -a ${MNT}/etc/modules
