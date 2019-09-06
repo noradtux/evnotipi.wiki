@@ -1,7 +1,7 @@
 ### This guide assumes you are running on some Linux system.
 **You will need some kind of cli access, either through UART or USB-OTG-serial**
 
-* Download current Raspian:
+* Download current Raspian Lite:
     https://downloads.raspberrypi.org/raspbian_lite_latest
   or
     https://downloads.raspberrypi.org/raspbian_lite_latest.torrent
