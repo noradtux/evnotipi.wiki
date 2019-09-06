@@ -46,10 +46,10 @@
 ### Rest wwill be done on the running Pi
 * Boot RasPi from sdcard
 ### Setup networking
-* Allow for simultaneous STA- and AP-modes (not working)
->     # cat > /etc/udev/rules.d/70-wifi-ap.rules 
->     SUBSYSTEM=="ieee80211", ACTION=="add|change", KERNEL=="phy0", \
->       RUN+="/sbin/iw phy phy0 interface add ap0 type __ap"
+##* Allow for simultaneous STA- and AP-modes (not working)
+##>     # cat > /etc/udev/rules.d/70-wifi-ap.rules 
+##>     SUBSYSTEM=="ieee80211", ACTION=="add|change", KERNEL=="phy0", \
+##>       RUN+="/sbin/iw phy phy0 interface add ap0 type __ap"
 * Setup wifi client
 >     # cat > /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
 >     country=DE
