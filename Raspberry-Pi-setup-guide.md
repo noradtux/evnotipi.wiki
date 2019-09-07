@@ -47,6 +47,8 @@
 >     # echo "dwc2" | sudo tee -a ${MNT}/etc/modules
 >     # echo "g_serial" | sudo tee -a ${MNT}/etc/modules
 >     # sudo ln -s /lib/systemd/system/getty@.service ${MNT}/etc/systemd/system/getty.target.wants/getty@ttyGS0.service
+>     # sudo mkdir -p ${MNT}/etc/systemd/system/getty@ttyGS0.service.d
+>     # echo -e "[Service]\nTTYReset=no\nTTYVHangup=no\nTTYVTDisallocate=no" | sudo tee -a ${MNT}/etc/systemd/system/getty@ttyGS0.service.d/override.conf
 
 ### Cleanup
 >     # sudo umount ${MNT}/boot
